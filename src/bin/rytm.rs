@@ -254,7 +254,6 @@ fn view_of(m: &Machine, status: String) -> View {
     }
 }
 
-/// The machines whose USB MIDI port has virtual ports: the Digitakt's needs --usb-host to carry anything.
 /// The simulated USB host (--usb-host) and the firmware's own MIDI sender (--usb-midi-real), at
 /// start and again on the machine an OS upgrade's reboot makes (Machine::reboot_from_flash builds a
 /// new one, without either).
@@ -267,6 +266,7 @@ fn attach_usb(m: &mut Machine, o: &Opts) {
     }
 }
 
+/// The machines whose USB MIDI port has virtual ports: the Digitakt's needs --usb-host to carry anything.
 fn usb_ports(m: &Machine) -> bool {
     m.is_rytm() || m.is_a4() || m.prof.device == dtemu::symbols::Device::Digitakt
 }
