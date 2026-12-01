@@ -1024,7 +1024,7 @@ impl UsbHost {
         }
         for k in 0..self.iso.len() {
             let e = self.iso[k].clone();
-            if now % e.period != 0 {
+            if !now.is_multiple_of(e.period) {
                 continue;
             }
             let (ep, dir_in) = (e.number(), e.is_in());
